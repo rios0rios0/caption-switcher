@@ -36,7 +36,7 @@ caption-switcher/
 │       └── claude-mention.yaml  # Claude @-mention responder via reusable workflow
 ├── .changes/
 │   └── unreleased/               # chlog fragments, compiled into CHANGELOG.md on release
-├── .gitignore                    # Java/IDE template — lists no Delphi build outputs
+├── .gitignore                    # Shared pipelines block + Java/IDE template — lists no Delphi build outputs
 ├── AGENTS.md                     # Shared AI agent instructions
 ├── CHANGELOG.md                  # Generated from chlog fragments (Keep a Changelog format)
 ├── CLAUDE.md                     # Contains only `@AGENTS.md`
@@ -112,7 +112,7 @@ All application logic resides in `CS.dpr` (~250 lines of procedural Object Pasca
 
 | Procedure             | Purpose                                                             |
 |-----------------------|---------------------------------------------------------------------|
-| `WindowProc()`        | Main message loop handler (`WM_COMMAND`, `WM_CTLCOLOR*`, `WM_DESTROY`) |
+| `WindowProc()`        | Window procedure (`WM_COMMAND`, `WM_CTLCOLOR*`, `WM_DESTROY`); the `GetMessageA` loop is in the main block |
 | `EnumWindowsProc()`   | `EnumWindows` callback; filters visible top-level windows           |
 | `CreateMyClass()`     | Registers the window class via `RegisterClassA`                     |
 | `CreateMyForm()`      | Creates the main window with layered transparency                   |
@@ -132,7 +132,7 @@ All application logic resides in `CS.dpr` (~250 lines of procedural Object Pasca
 ### Custom Dark Theme
 
 Implemented via Win32 color messages:
-- `WM_CTLCOLORLISTBOX` — white text (`$FFFFFF`) on black background for the listbox
+- `WM_CTLCOLORLISTBOX` — white text (`$FFFFFF`) on a black text background (`SetBkColor(…, 0)`) for the listbox; every handler returns the shared `MyBrush` (`CreateSolidBrush(100)`, a dark red) to fill the rest of the control
 - `WM_CTLCOLORSTATIC` — same scheme for static labels and read-only edit controls
 - `WM_CTLCOLOREDIT` — dark styling on the editable text input
 
@@ -187,31 +187,6 @@ Since this is a **historical, discontinued project**, no active development work
 2. Recompile using Borland Delphi 7 if a binary output is needed
 3. Run `Clear.bat` to remove Delphi build artifacts before committing
 4. Commit only source files — never commit `.exe`, `.res`, `.dcu`, `.opt`, or other build outputs. `.gitignore` does not list them, so check `git status`
-
----
-
-## Common Tasks
-
-### Viewing the Source
-
-Open `CS.dpr` directly — it is the entire application in a single file.
-
-### Cleaning Build Artifacts
-
-```bat
-Clear.bat
-```
-
-### Understanding Win32 APIs Used
-
-Key Win32 functions referenced in `CS.dpr`:
-- `EnumWindows` / `IsWindowVisible` / `GetWindowLong` — window discovery
-- `FindWindowA` / `SetWindowTextA` — caption modification
-- `CreateWindowExA` / `RegisterClassA` — UI construction
-- `GetMessageA` / `TranslateMessage` / `DispatchMessageA` — message loop
-- `SetLayeredWindowAttributes` — transparency
-- `CreateFontA` / `WM_SETFONT` — font management
-- `LoadIcon` / `WM_SETICON` / `SetClassLong` — icon management
 
 ---
 

@@ -46,9 +46,9 @@ guide disagree, the guide wins and this file should be corrected in the same pul
    `git symbolic-ref refs/remotes/origin/HEAD` (strip `refs/remotes/origin/`; fall back to `main`),
    then read the diff with `git diff <default>...HEAD` and the file list with
    `git diff <default>...HEAD --name-only`.
-2. **Read whole files, not just hunks.** A hunk cannot show a layering violation, a missing
-   test, or a duplicated helper. Open every changed file in full, plus the files it imports
-   from the layer below.
+2. **Read whole files, not just hunks.** `CS.dpr` is about 250 lines; a hunk does not show
+   the global handles and the `WindowProc` routing a change depends on. Open every changed
+   file in full.
 3. **Check the change set as a unit** — not only the code. A change that alters behaviour,
    configuration, or architecture is incomplete without its changelog entry and its
    documentation update, and that omission is a finding in its own right.
@@ -69,14 +69,14 @@ them before the generic ones.
 - **Caption text is bounded.** `SetWindowText`/`GetWindowText` work on fixed buffers; a length that is not clamped is a buffer overrun in a program with no protections.
 - **Resources are compiled separately.** `XPManifest/` gives Common Controls 6.0 and `ConIcon/` the icons — both are built with `brcc32` before compiling, and a resource change means regenerating the `.res`.
 - **There is no build or test tooling and the release workflow does not compile the Delphi source.** Do not ask for `make lint`, a test suite, or a CI compile step; verification is opening `CS.dpr` in Delphi 7 and pressing F9.
-- **Build output never belongs in a commit**: everything `Clear.bat` deletes (`.dcu`, `.opt`, `.dsm`, `.dsk`, `.cfg`, `.dof`, `*.~??` backups, …) plus the compiled `.exe` and `.res`, which it leaves behind. `.gitignore` is a Java/IDE template that lists none of them, so it will not catch a committed artifact.
+- **Build output never belongs in a commit**: everything `Clear.bat` deletes (`.dcu`, `.opt`, `.dsm`, `.dsk`, `.cfg`, `.dof`, `*.~??` backups, …) plus the compiled `.exe` and `.res`, which it leaves behind. `.gitignore` (the shared `rios0rios0/pipelines` block plus a Java/IDE template) lists none of them, so it will not catch a committed artifact.
 
 ### Commands a reviewer should be able to quote
 
-```bash
+```bat
 brcc32 XPManifest\XPManifest.rc
 brcc32 ConIcon\ConIcon.rc
-# then open CS.dpr in Borland Delphi 7 and press F9
+REM then open CS.dpr in Borland Delphi 7 and press F9
 Clear.bat
 ```
 
@@ -187,7 +187,7 @@ A review that raises noise gets ignored. Do not report these:
 
 | Severity       | Use for                                                                                                                            |
 |----------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **Critical**   | Broken dependency direction, a leaked secret, an injection or authentication flaw, a missing changelog entry, a banned mock library, a load-bearing invariant broken, a test deleted rather than fixed. |
+| **Critical**   | A leaked secret, an injection or authentication flaw, a missing changelog entry, a load-bearing invariant broken. |
 | **Warning**    | Naming that departs from the guide, an unexplained magic value, a stale README or instructions file, a `switch` that should be a map. |
 | **Suggestion** | Readability, consistency with neighbouring modules, and performance ideas that no rule mandates.                                     |
 
