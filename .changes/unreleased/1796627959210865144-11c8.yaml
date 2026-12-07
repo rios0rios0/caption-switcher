@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `AGENTS.md`, `.github/copilot-instructions.md`, and the `code-review` skill to describe `WindowProc` as the window procedure, note the shared pipelines block in `.gitignore`, correct the dark-theme brush colour, drop the repetitive Common Tasks section, mark the reviewer commands as batch, and remove review criteria for layers, mocks, and tests this repository does not have'
+time: '2026-12-07T07:19:19.210788581Z'
