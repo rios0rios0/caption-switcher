@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-09
+
+### Changed
+
+- refreshed `AGENTS.md`, `.github/copilot-instructions.md`, and the `code-review` skill to describe `WindowProc` as the window procedure, note the shared pipelines block in `.gitignore`, correct the dark-theme brush colour, drop the repetitive Common Tasks section, mark the reviewer commands as batch, and remove review criteria for layers, mocks, and tests this repository does not have
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [1.4.2] - 2026-11-04
 
 ### Changed
