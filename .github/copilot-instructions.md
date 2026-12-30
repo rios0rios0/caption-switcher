@@ -25,6 +25,7 @@ caption-switcher/
 │   ├── 32x32.ico                 # Small icon (taskbar, title bar)
 │   └── 64x64.ico                 # Large icon (Alt+Tab, taskbar)
 ├── .github/
+│   ├── CODEOWNERS               # Requires the owner's review on every path
 │   ├── copilot-instructions.md  # This file
 │   ├── skills/
 │   │   └── code-review/
@@ -183,7 +184,7 @@ Implemented via Win32 color messages:
 
 Since this is a **historical, discontinued project**, no active development workflow is defined. If making archival changes:
 
-1. Edit `CS.dpr` (and optionally resource files) in a text editor or Delphi 7 IDE
+1. Edit `CS.dpr` (and optionally resource files) in a text editor or Delphi 7 IDE. Keep `CS.dpr` in its Latin-1 (Windows-1252) encoding — the `MessageBoxA` literals are accented Portuguese, and re-saving as UTF-8 corrupts them
 2. Recompile using Borland Delphi 7 if a binary output is needed
 3. Run `Clear.bat` to remove Delphi build artifacts before committing
 4. Commit only source files — never commit `.exe`, `.res`, `.dcu`, `.opt`, or other build outputs. `.gitignore` does not list them, so check `git status`
